@@ -98,25 +98,27 @@ export default function HeroVisual() {
       );
     }
 
-    function resize() {
-      if (!container.clientWidth || !container.clientHeight) return;
+  function resize() {
+  if (!container || !container.clientWidth || !container.clientHeight) {
+    return;
+  }
 
-      const width = container.clientWidth;
-      const height = container.clientHeight;
+  const width = container.clientWidth;
+  const height = container.clientHeight;
 
-      renderer.setSize(width, height);
+  renderer.setSize(width, height);
 
-      const viewHeight = 10;
-      const viewWidth = viewHeight * (width / height);
+  const viewHeight = 10;
+  const viewWidth = viewHeight * (width / height);
 
-      camera.left = -viewWidth / 2;
-      camera.right = viewWidth / 2;
-      camera.top = viewHeight / 2;
-      camera.bottom = -viewHeight / 2;
+  camera.left = -viewWidth / 2;
+  camera.right = viewWidth / 2;
+  camera.top = viewHeight / 2;
+  camera.bottom = -viewHeight / 2;
 
-      camera.updateProjectionMatrix();
-      updatePortraitScale();
-    }
+  camera.updateProjectionMatrix();
+  updatePortraitScale();
+}
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
